@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Bhavya AI Ecosystem Telemetry Bridge</title>
+</head>
+<body>
+  <script>
+    window.addEventListener('message', function(event) {
+      if (!event.data || event.data.type !== 'BHAVYA_ECOSYSTEM_TOKEN_UPDATE') return;
+
+      const { app, tokens, provider } = event.data;
+      if (!tokens || typeof tokens !== 'number') return;
+
+      // Update app specific token count in Hub's localStorage
+      if (app) {
+        const appKey = `bhavya_ai_${app}_tokens`;
+        const currentAppTokens = parseInt(localStorage.getItem(appKey) || getDefaultAppTokens(app), 10);
+        const newAppTokens = currentAppTokens + tokens;
+        localStorage.setItem(appKey, newAppTokens.toString());
+      }
+
+      // Update provider specific token count in Hub's localStorage
+      if (provider) {
+        const normProvider = provider.toLowerCase();
+        const providerKey = `bhavya_provider_${normProvider}_used`;
+        const currentProviderUsed = parseInt(localStorage.getItem(providerKey) || '0', 10);
+        const newProviderUsed = currentProviderUsed + tokens;
+        localStorage.setItem(providerKey, newProviderUsed.toString());
+      }
+
+      // Notify parent window if hub is open
+      if (window.parent && window.parent !== window) {
+        try {
+          window.parent.postMessage({ type: 'BHAVYA_ECOSYSTEM_REFRESH_MODAL' }, '*');
+        } catch(e){}
+      }
+    });
+
+    function getDefaultAppTokens(app) {
+      switch(app) {
+        case 'assistant': return '482150';
+        case 'agent': return '341800';
+        case 'coding': return '215400';
+        case 'media': return '112600';
+        case 'documind': return '88970';
+        case 'commandos': return '44000';
+        default: return '100000';
+      }
+    }
+  </script>
+</body>
+</html>

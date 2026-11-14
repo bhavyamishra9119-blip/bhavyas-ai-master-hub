@@ -1,0 +1,8 @@
+.vercel
+.env*
+keys.json
+node_modules/
+dist/
+build/
+*.log
+*.apk

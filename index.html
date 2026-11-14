@@ -1,0 +1,140 @@
+<!DOCTYPE html><html lang="en"><head>
+
+
+
+  
+    <script>
+      // Immediately unregister all service workers and wipe CacheStorage
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.getRegistrations().then(function(registrations) {
+          for (var r of registrations) { r.unregister(); }
+        });
+      }
+      if ('caches' in window) {
+        caches.keys().then(function(keys) {
+          for (var k of keys) { caches.delete(k); }
+        });
+      }
+      // Optimize WebGL Device Pixel Ratio to native 1.0 to eliminate 4K/retina rendering lag safely
+      try {
+        var _realDPR = window.devicePixelRatio || 1;
+        Object.defineProperty(window, 'devicePixelRatio', {
+          get: function() {
+            return Math.min(_realDPR, 1.0);
+          },
+          configurable: true
+        });
+      } catch(e) {}
+
+      // Immediately reset URL pathname to root / before any sub-resources load
+      if (window.location.pathname !== '/' || window.location.search !== '' || window.location.hash !== '') {
+        window.history.replaceState(null, '', '/');
+      }
+    </script>
+
+    <meta charset="UTF-8">
+    <!-- Instant Preconnect & DNS-Prefetch for Flagship AI Apps -->
+    <link rel="preconnect" href="https://bhavyas-ai-assistant.vercel.app" crossorigin>
+    <link rel="dns-prefetch" href="https://bhavyas-ai-assistant.vercel.app">
+    <link rel="preconnect" href="https://bhavyas-ai-agent.vercel.app" crossorigin>
+    <link rel="dns-prefetch" href="https://bhavyas-ai-agent.vercel.app">
+    <link rel="preconnect" href="https://all-colege-notes.vercel.app" crossorigin>
+    <link rel="dns-prefetch" href="https://all-colege-notes.vercel.app">
+
+    <base href="/">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui, viewport-fit=cover">
+    
+    <title>Bhavya's AI Master Hub</title>
+    <meta name="description" content="Explore Bhavya's suite of flagship AI applications: Bhavya's AI Assistant, All College Notes, and Bhavya's AI Agent in an interactive 3D WebGL engine.">
+    <meta property="og:title" content="Bhavya's AI Master Hub">
+    <meta name="mobile-web-app-capable" content="yes">
+    
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+    <link rel="icon" type="image/png" href="favicon.png?v=20260826_V600">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#000000">
+
+
+    <style type="text/css">
+      #Stage,body,html{margin:0;padding:0;width:100%;height:100%;overflow:hidden;-ms-content-zooming:none;-ms-touch-action:none;touch-action:none;background:#000}
+      @font-face{font-family:"nbarchitekt";src:url(/fonts/NBArchitektStd-Regular.woff2)format("woff2"),url(/fonts/NBArchitektStd-Regular.woff)format("woff"),url(/NBArchitektStd-Regular.otf)format("opentype");font-style:normal;font-weight:400}
+      @font-face{font-family:"nbarchitekt";src:url(/fonts/NBArchitektStd-Light.woff2)format("woff2"),url(/fonts/NBArchitektStd-Light.woff)format("woff"),url(/NBArchitektStd-Light.otf)format("opentype");font-style:normal;font-weight:300}
+      @font-face{font-family:"nbarchitekt";src:url(/fonts/NBArchitektStd-Bold.woff2)format("woff2"),url(/fonts/NBArchitektStd-Bold.woff)format("woff"),url(/NBArchitektStd-Bold.otf)format("opentype");font-style:normal;font-weight:700}
+      .ios,.ios #Stage,.ios body{overflow:visible}
+      .ios,.mob{position:relative;height:100vh}
+      .GLA11y{position:absolute;width:0;height:100%;clip:rect(0 0 0 0);overflow:hidden}
+      :root{--baropacity:0.0}
+      ::-webkit-scrollbar{width:8px}
+      ::-webkit-scrollbar-track{background:0 0}
+      ::-webkit-scrollbar-thumb{background:rgba(255,255,255,var(--baropacity, 0.9));border-radius:10px}
+      #Stage,#Stage *{user-select:none;-moz-user-select:none;-webkit-user-select:none;-o-user-select:none;-ms-user-select:none;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:none}
+      #Stage *,#Stage ::after,#Stage ::before{box-sizing:border-box}
+      canvas { image-rendering: -webkit-optimize-contrast; transform: translateZ(0); will-change: transform; backface-visibility: hidden; }
+      .flashing, .flashing::before, .flashing::after { display: none !important; opacity: 0 !important; visibility: hidden !important; width: 0 !important; height: 0 !important; pointer-events: none !important; }
+      .messages { -webkit-mask-image: none !important; mask-image: none !important; }
+      .messages a.home { display: block !important; opacity: 1 !important; visibility: visible !important; flex-shrink: 0 !important; text-decoration: none !important; border-bottom: none !important; }
+      a, a:link, a:visited, a:hover, a:active,
+      .messages a, .messages a.home, .messages a:link, .messages a:visited, .messages a:hover, .messages a:active,
+      #Stage a, #Stage a:link, #Stage a:visited, #Stage a:hover, #Stage a:active {
+        text-decoration: none !important;
+        text-decoration-line: none !important;
+        outline: none !important;
+        border-bottom: none !important;
+        box-shadow: none !important;
+      }
+
+    </style>
+
+    <script>
+      !function(){
+        window._ENV_='production';
+        window._CMS_="%CMS%";
+        window._UNSUPPORTED_PAGE_="unsupported.html";
+        try{eval("let obj = {}; obj?.prop")}catch(e){window.location.replace(window._UNSUPPORTED_PAGE_);return}
+        window._CACHE_="1780406240914";
+        window.UIL_STATIC_PATH="/assets/data/uil.1780406240914.json";
+        var p,s="/assets/js/app." + window._CACHE_ + ".js?v=20261022_V3CARDS_MODAL",h=document.head,e=document.createElement("link");
+        e.href=s,e.rel="preload",e.as="script",h.appendChild(e),(e=document.createElement("script")).src=s,e.async=!0,h.appendChild(e)
+      }();
+    </script>
+
+    <style>
+      html, body, #Stage {
+        scroll-behavior: smooth !important;
+        -webkit-overflow-scrolling: touch !important;
+      }
+      canvas {
+        will-change: transform !important;
+        transform: translateZ(0) !important;
+      }
+    </style>
+  
+    <script>
+    // Suppress CookieNotice "not ready" warning from compiled app.js (harmless timing notice)
+    (function() {
+      var _origWarn = console.warn.bind(console);
+      console.warn = function() {
+        var msg = arguments[0];
+        if (typeof msg === 'string' && msg.indexOf('CookieNotice') !== -1) return;
+        _origWarn.apply(console, arguments);
+      };
+    })();
+  </script>
+</head>
+
+<body>
+  <noscript><p style="background: black; color: white; font-size: 20px; display: inline; font-family: Helvetica, Arial, sans-serif; padding: 10px;">Please enable javascript</p></noscript>
+  
+
+  <script>
+    // Keyboard shortcuts for direct launch: Press 1, 2, or 3
+    window.addEventListener('keydown', function(e) {
+      if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+      if (e.key === '1') window.open('https://bhavyas-ai-assistant.vercel.app', '_blank');
+      if (e.key === '2') window.open('https://all-colege-notes.vercel.app', '_blank');
+      if (e.key === '3') window.open('https://bhavyas-ai-agent.vercel.app', '_blank');
+    });
+  </script>
+</body>
+</html>

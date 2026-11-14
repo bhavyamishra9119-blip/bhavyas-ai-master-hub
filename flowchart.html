@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bhavya's AI Ecosystem — Architecture Flowchart</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <style>
+    :root {
+      --bg-dark: #070c18;
+      --card-bg: rgba(15, 23, 42, 0.75);
+      --border-cyan: rgba(0, 242, 254, 0.35);
+      --accent-purple: #7c3aed;
+      --accent-cyan: #00f2fe;
+      --text-white: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at 50% 0%, #171d3d 0%, var(--bg-dark) 75%);
+      color: var(--text-white);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      min-height: 100vh;
+      padding: 30px 20px 60px 20px;
+    }
+    .header {
+      max-width: 1200px;
+      margin: 0 auto 30px auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding-bottom: 20px;
+    }
+    .title-group h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #00f2fe 0%, #4facfe 50%, #c084fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .title-group p {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border-radius: 8px;
+      background: rgba(0, 242, 254, 0.1);
+      border: 1px solid var(--border-cyan);
+      color: var(--accent-cyan);
+      font-weight: 700;
+      font-size: 13px;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+    .nav-btn:hover {
+      background: rgba(0, 242, 254, 0.2);
+      border-color: #00f2fe;
+      box-shadow: 0 0 15px rgba(0, 242, 254, 0.3);
+      transform: translateY(-1px);
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+    .flowchart-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-cyan);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5), 0 0 25px rgba(0, 242, 254, 0.12);
+      overflow-x: auto;
+    }
+    .card-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: #38bdf8;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .matrix-card {
+      background: var(--card-bg);
+      border: 1px solid rgba(124, 58, 237, 0.35);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    th {
+      background: rgba(255, 255, 255, 0.03);
+      color: #c084fc;
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 11px;
+      letter-spacing: 0.05em;
+    }
+    tr:hover td {
+      background: rgba(255, 255, 255, 0.02);
+    }
+    .status-badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .status-linked {
+      background: rgba(56, 189, 248, 0.15);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #38bdf8;
+    }
+    .status-standalone {
+      background: rgba(148, 163, 184, 0.15);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      color: #94a3b8;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="title-group">
+      <h1>🗺️ Bhavya's AI Ecosystem Flowchart</h1>
+      <p>Master visual architecture & interlinking status for all 17+ applications and folders</p>
+    </div>
+    <a href="index.html" class="nav-btn">← Back to Master Hub</a>
+  </div>
+
+  <div class="container">
+    <div class="flowchart-card">
+      <div class="card-title">🧭 Visual Interlinking Graph</div>
+      <div class="mermaid">
+flowchart TD
+    %% Styling Definitions
+    classDef gateway fill:#1e1b4b,stroke:#818cf8,stroke-width:2px,color:#fff;
+    classDef core fill:#0f172a,stroke:#38bdf8,stroke-width:2px,color:#fff;
+    classDef labs fill:#14291f,stroke:#34d399,stroke-width:2px,color:#fff;
+    classDef engines fill:#2e1065,stroke:#c084fc,stroke-width:2px,color:#fff;
+    classDef shared fill:#3b0764,stroke:#f472b6,stroke-width:2px,color:#fff;
+    classDef standalone fill:#1f2937,stroke:#9ca3af,stroke-width:1px,stroke-dasharray: 4 4,color:#d1d5db;
+
+    %% Gateways
+    subgraph S1["🌐 1. GATEWAYS & NAVIGATION (Interlinked)"]
+        Hub["Bhavya's AI Master Hub<br/>(Central Launcher & Telemetry Portal)"]:::gateway
+        Ext["Bhavya's AI Extension<br/>(Chrome / Edge Companion)"]:::gateway
+    end
+
+    %% Shared Backend
+    subgraph S0["🛡️ SHARED DATA & SECURITY LAYER (Unified Connection)"]
+        Supabase[("Supabase Cloud DB<br/>(Auth, college_notes, Synced Chats)")]:::shared
+        VercelProxies["Vercel Production API Network<br/>(Unified Keys, AI Routing, Rate Limits)"]:::shared
+    end
+
+    %% Core Apps
+    subgraph S2["🚀 2. CORE INTELLIGENCE APPS (Deeply Interlinked)"]
+        Agent["Bhavya's AI Agent<br/>(275+ Specialists • Multi-Chat • Quantum HUD)"]:::core
+        Assistant["Bhavya's AI Assistant<br/>(Full React Chat • Super Admin Inspector)"]:::core
+        DocuMind["Bhavya's AI DocuMind<br/>(PDF & Multi-Doc RAG Intelligence)"]:::core
+        DeepSearch["Bhavya's DeepSearch<br/>(Autonomous Web Scraping & Citations)"]:::core
+        CodingTutor["Bhavya's AI Coding Tutor<br/>(Monaco IDE & Real-Time Code Review)"]:::core
+    end
+
+    %% Infrastructure Engines
+    subgraph S3["⚙️ 3. BACKEND & AGENTIC INFRASTRUCTURE (Interlinked)"]
+        Sentinel["Bhavya's AI Sentinel<br/>(Security Guardrails & Key Vault)"]:::engines
+        SmartRouter["Bhavya's Smart Router<br/>(Cost/Latency Model Dispatcher)"]:::engines
+        Synapse["Bhavya's Synapse Memory<br/>(Vector Store & Long-Term Recall)"]:::engines
+        MCPNexus["Bhavya's MCP Nexus<br/>(Tool Protocol Server Registry)"]:::engines
+        AIFlow["Bhavya's AI Flow<br/>(Visual Node Workflow Engine)"]:::engines
+        WebGPU["Bhavya's WebGPU Edge AI<br/>(Client-Side Local Neural Models)"]:::engines
+    end
+
+    %% Specialized Labs
+    subgraph S4["🎨 4. SPECIALIZED LABS (Launcher-Linked / Standalone-Capable)"]
+        AudioLab["Bhavya's AI Audio Lab<br/>(Audio Synthesis & Spectrogram)"]:::labs
+        MediaStudio["Bhavya's AI Media Studio<br/>(Generative Image & Canvas Studio)"]:::labs
+        VisionLab["Bhavya's AI Vision Lab<br/>(WebRTC Camera & Real-Time OCR)"]:::labs
+        RealtimeVoice["Bhavya's Realtime Voice<br/>(Low-Latency Audio WebSocket)"]:::labs
+        CommandOS["Bhavya's AI Command OS<br/>(Desktop Windowing & OS Shell)"]:::labs
+    end
+
+    %% Standalone / Backups
+    subgraph S5["📦 5. STANDALONE & ARCHIVES (Not Interlinked)"]
+        Backup["Bhavya AI Master Hub Backup & Templates<br/>(Golden Master Templates & Offline Backup)"]:::standalone
+    end
+
+    %% Linkages & Connections
+    Hub ==>|Direct App Redirection| Agent
+    Hub ==>|Direct App Redirection| Assistant
+    Hub ==>|Direct App Redirection| DocuMind
+    Hub ==>|Direct App Redirection| DeepSearch
+    Hub ==>|Direct App Redirection| CodingTutor
+    Hub ==>|Direct App Redirection| AudioLab
+    Hub ==>|Direct App Redirection| MediaStudio
+    Hub ==>|Direct App Redirection| VisionLab
+    Hub ==>|Direct App Redirection| RealtimeVoice
+    Hub ==>|Direct App Redirection| CommandOS
+    Hub ==>|Direct App Redirection| AIFlow
+    Hub ==>|Direct App Redirection| Sentinel
+
+    Ext -.->|Launches| Hub
+    Ext -.->|Injected Sidebar| Assistant
+
+    Agent <===>|Unified Login & Real-Time Token Sync| Supabase
+    Assistant <===>|Unified Login & Cross-App Chat Sync| Supabase
+
+    DocuMind -->|Ingests Documents into| Synapse
+    Agent -->|Agent Context Memory| Synapse
+
+    Agent -->|Specialist Tool Calls| MCPNexus
+    AIFlow -->|Node Execution| MCPNexus
+
+    Agent -->|Smart Fallback Routing| SmartRouter
+    Assistant -->|Model Optimization| SmartRouter
+    SmartRouter --> VercelProxies
+
+    Sentinel -->|Crypto & Telemetry Guard| VercelProxies
+    WebGPU -.->|Zero-Latency Offline Fallback| Agent
+      </div>
+    </div>
+
+    <div class="matrix-card">
+      <div class="card-title" style="color: #c084fc;">📊 Interlinking Matrix (Folder by Folder)</div>
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Folder Name</th>
+            <th>Status</th>
+            <th>Interlinking Details</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td><strong>Bhavya's AI Master Hub</strong></td><td><span class="status-badge status-linked">🔗 Central Gateway</span></td><td>Central 3D portal with direct links and live redirection to all 17 apps.</td></tr>
+          <tr><td>2</td><td><strong>Bhavya's AI Agent</strong></td><td><span class="status-badge status-linked">🔗 Deeply Interlinked</span></td><td>Shares universal auth (authSync.js), token sync, Smart Router, and Synapse Memory with AI Assistant.</td></tr>
+          <tr><td>3</td><td><strong>Bhavya's AI Assistant</strong></td><td><span class="status-badge status-linked">🔗 Deeply Interlinked</span></td><td>Shares Supabase college_notes table, token telemetry, and cross-chat inspection.</td></tr>
+          <tr><td>4</td><td><strong>Bhavya's AI DocuMind</strong></td><td><span class="status-badge status-linked">🔗 Interlinked</span></td><td>Connects to Synapse Memory for vector embeddings; launched from Master Hub.</td></tr>
+          <tr><td>5</td><td><strong>Bhavya's AI Coding Tutor</strong></td><td><span class="status-badge status-linked">🔗 Interlinked via Hub</span></td><td>Accessible from Master Hub; Monaco code execution and AI debug. Can run standalone.</td></tr>
+          <tr><td>6</td><td><strong>Bhavya's DeepSearch</strong></td><td><span class="status-badge status-linked">🔗 Interlinked via Hub</span></td><td>Autonomous web scraper and citation engine connected to Master Hub.</td></tr>
+          <tr><td>7</td><td><strong>Bhavya's AI Audio Lab</strong></td><td><span class="status-badge status-linked">🔗 Interlinked via Hub</span></td><td>Neural voice synthesis & spectrogram audio lab. Can run standalone.</td></tr>
+          <tr><td>8</td><td><strong>Bhavya's AI Media Studio</strong></td><td><span class="status-badge status-linked">🔗 Interlinked via Hub</span></td><td>Generative media & banner production. Can run standalone.</td></tr>
+          <tr><td>9</td><td><strong>Bhavya's AI Vision Lab</strong></td><td><span class="status-badge status-linked">🔗 Interlinked via Hub</span></td><td>Real-time WebRTC camera OCR & visual Q&A. Can run standalone.</td></tr>
+          <tr><td>10</td><td><strong>Bhavya's Realtime Voice</strong></td><td><span class="status-badge status-linked">🔗 Interlinked via Hub</span></td><td>Low-latency bidirectional WebSocket voice interface.</td></tr>
+          <tr><td>11</td><td><strong>Bhavya's AI Command OS</strong></td><td><span class="status-badge status-linked">🔗 Interlinked via Hub</span></td><td>Multi-window desktop OS workspace that can host other apps in iframe windows.</td></tr>
+          <tr><td>12</td><td><strong>Bhavya's AI Flow</strong></td><td><span class="status-badge status-linked">🔗 Interlinked</span></td><td>Visual node workflow builder connecting to MCP Nexus and AI Agent.</td></tr>
+          <tr><td>13</td><td><strong>Bhavya's AI Sentinel</strong></td><td><span class="status-badge status-linked">🔗 Interlinked</span></td><td>Security firewall, rate-limiting & credential vault protecting backend proxies.</td></tr>
+          <tr><td>14</td><td><strong>Bhavya's MCP Nexus</strong></td><td><span class="status-badge status-linked">🔗 Interlinked</span></td><td>Model Context Protocol bridge registry connecting external tools to AI Agent.</td></tr>
+          <tr><td>15</td><td><strong>Bhavya's Smart Router</strong></td><td><span class="status-badge status-linked">🔗 Interlinked</span></td><td>Dynamic prompt dispatcher optimizing speed and cost across Gemini, Groq, Cerebras.</td></tr>
+          <tr><td>16</td><td><strong>Bhavya's Synapse Memory</strong></td><td><span class="status-badge status-linked">🔗 Interlinked</span></td><td>Long-term vector database used by AI Agent and DocuMind.</td></tr>
+          <tr><td>17</td><td><strong>Bhavya's WebGPU Edge AI</strong></td><td><span class="status-badge status-linked">🔗 Interlinked</span></td><td>100% offline, on-device local neural models for fallback.</td></tr>
+          <tr><td>18</td><td><strong>Bhavya's AI Extension</strong></td><td><span class="status-badge status-linked">🔗 Interlinked</span></td><td>Browser side-panel companion launching Master Hub and AI Assistant.</td></tr>
+          <tr><td>19</td><td><strong>Bhavya AI Master Hub Backup & Templates</strong></td><td><span class="status-badge status-standalone">🛑 Standalone (Offline)</span></td><td>Isolated backup folder containing template assets. Not interlinked.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: 'dark',
+      flowchart: { curve: 'basis', useMaxWidth: true, htmlLabels: true }
+    });
+  </script>
+</body>
+</html>
