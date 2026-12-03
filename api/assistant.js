@@ -181,7 +181,7 @@ async function callMistral(messages, systemPrompt) {
       'Content-Type': 'application/json'
     },
     body: JSON.stringify({
-      model: 'mistral-small-latest',
+      model: 'codestral-latest',
       messages: [{ role: 'system', content: systemPrompt }, ...messages],
       max_tokens: 400,
       temperature: 0.4
@@ -267,7 +267,7 @@ async function generateAnswer(userMessage, currentApp, userName) {
       return await callMistral([{ role: 'user', content: userMessage }], systemPrompt);
     } catch (e2) {
       try {
-        return await callGroq([{ role: 'user', content: userMessage }], systemPrompt, 'qwen/qwen3.6-27b');
+        return await callGroq([{ role: 'user', content: userMessage }], systemPrompt, 'openai/gpt-oss-120b');
       } catch (e3) {
         return "Welcome to **Bhavya's AI Master Hub**! You can explore all 17 applications in the 3D carousel. Click on any card to launch that app or ask me anything about the ecosystem!";
       }
