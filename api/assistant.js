@@ -15,8 +15,8 @@ export const config = {
   runtime: 'edge'
 };
 
-const GROQ_KEY = process.env.GROQ_API_KEY || "";
-const MISTRAL_KEY = process.env.MISTRAL_API_KEY || "";
+const GROQ_KEY = process.env.GROQ_API_KEY || process.env.Groq_Key || "";
+const MISTRAL_KEY = process.env.MISTRAL_API_KEY || process.env.Mistral_Key || "";
 
 const APP_NAVIGATION_INTENTS = [
   { keys: ['deepsearch', 'research', 'deep search'], name: 'DeepSearch', index: 4, url: 'https://bhavyas-deepsearch.vercel.app' },
